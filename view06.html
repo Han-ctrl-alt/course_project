@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年报证据浏览器</title>
+<style>
+*{box-sizing:border-box} body{font:18px/1.65 "Microsoft YaHei",sans-serif;margin:0;background:#f4f6f4;color:#123438}
+header{background:#084647;color:white;padding:20px 5%} h1{font-size:26px;margin:0 0 6px}main{margin:20px auto;width:91%;max-width:1300px}input,select,button{font:inherit;border:1px solid #9ab5b0;background:white;padding:4px 9px;color:#143438;border-radius:4px}
+input[type=file]{font-size:16px}#page{width:100px}#q{width:185px}button{cursor:pointer;background:#006760;color:white}label{margin-right:18px;display:inline-block;margin-bottom:10px}article{background:#fff;margin:10px 0 20px;padding:17px 24px}summary{color:#006760;cursor:pointer}h2{margin:0 0 6px;font-size:21px;color:#006760}p{margin:5px 0}pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:10px 0}small{font-size:16px;color:#4f6566}#info{color:#a33b1a;font-weight:bold}
+table{border-collapse:collapse;font-size:16px;width:100%}td{border:1px solid #cedddd;padding:6px}tr:first-child{font-weight:bold;background:#e4f1ef}
+</style>
+<header><h1>年报证据浏览器</h1>打开本机的 data / chunks / chunks.jsonl　<input type="file" id="file" accept=".jsonl"> </header>
+<main>
+<label>页码 <input id="page" type="number" min="1" placeholder="全部"></label>
+<label>类型 <select id="kind"><option value="">全部</option><option value="text">正文</option><option value="table">表格</option><option value="image">图片</option></select></label>
+<label>查找 <input id="q" placeholder="块编号或原文"></label>
+<button id="reset">清除筛选</button>
+<p id="info">在本机读取文件，无需联网。请选择运行 step06.py 后生成的文件。</p><div id="list"></div>
+<button hidden id="more">查看更多</button></main>
+<script>
+const $=id=>document.getElementById(id);
+let rows=[],n=5;
+function add(box,tag,text){const a=document.createElement(tag);a.textContent=text;box.append(a);return a}
+function draw(){
+let sel=rows.filter(r=>(!$('page').value||r.page==$('page').value)&&(!$('kind').value||r.type==$('kind').value)&&[r.id,r.text,r.section].join(' ').includes($('q').value.trim()));
+$('info').textContent='共 '+rows.length+' 块，符合条件 '+sel.length+' 块';
+$('more').hidden=n>=sel.length;$('list').replaceChildren()
+for(const r of sel.slice(0,n)){
+let a=add($('list'),'article','');
+add(a,'h2',r.id+'　'+({table:'表格',image:'图片',text:'正文'}[r.type])+'　PDF 第 '+r.page+' 页')
+add(a,'small',r.doc+'　'+r.section)
+if(r.type=='table'){
+let lines=r.text.split('\n');add(a,'p',lines[0]);let t=add(a,'table','')
+for(const l of lines.filter(x=>x.startsWith('|')&&!x.startsWith('|---'))){
+let tr=add(t,'tr','');for(const val of l.slice(1,-1).split('|'))add(tr,'td',val.trim())
+}
+}else add(a,'pre',r.text)
+let d=add(a,'details','');add(d,'summary','查看完整记录与 embed_text');add(d,'pre',JSON.stringify(r,null,2))
+}}
+$('file').onchange=async e=>{try{
+let f=e.target.files[0];if(!f)return;
+rows=(await f.text()).trim().split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));
+if(!rows.every(r=>r && r.id && r.type && typeof r.text==='string'))throw Error();
+$('reset').click()
+}catch{rows=[];$('list').replaceChildren();$('more').hidden=true;$('info').textContent='读取失败，请选取 step06.py 生成的 chunks.jsonl 文件。'}}
+for(const k of ['page','kind','q'])$(k).oninput=()=>{n=5;draw()}
+$('reset').onclick=()=>{for(const k of ['page','kind','q'])$(k).value='';n=5;draw()}
+$('more').onclick=()=>{n+=5;draw()}
+</script></html>

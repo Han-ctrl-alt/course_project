@@ -1,0 +1,38 @@
+[
+  {
+    "image_id": "p1-img1",
+    "page": 1,
+    "bbox": [
+      98.16,
+      96.48,
+      496.44,
+      243.0
+    ],
+    "width": 398,
+    "height": 146,
+    "kind": "logo",
+    "caption": "",
+    "ocr_text": "",
+    "ocr_source": "",
+    "saved_path": "",
+    "skipped_reason": "封面顶部宽扁图形，判定为公司 logo"
+  },
+  {
+    "image_id": "p75-img1",
+    "page": 75,
+    "bbox": [
+      227.16,
+      409.2,
+      367.92,
+      607.2
+    ],
+    "width": 140,
+    "height": 198,
+    "kind": "text_image",
+    "caption": "公司与实际控制人之间的产权及控制关系的方框图",
+    "ocr_text": "江南春 100% MediaGlobalGroupLimited 100% MediaGlobalManagementLimited 100% MediaManagementHoldingLimited 100% MediaManagementHongKongLimited 23.72% 分众传媒信息技术股份有限公司",
+    "ocr_source": "pdf-parser",
+    "saved_path": "images\\分众传媒2025年年度报告\\p75_1.png",
+    "skipped_reason": ""
+  }
+]

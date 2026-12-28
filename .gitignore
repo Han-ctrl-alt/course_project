@@ -2,3 +2,10 @@
 .env
 __pycache__/
 *.pyc
+*.zip
+data/cache/
+data/chroma/
+data/index/
+data/meta.json
+data/ingest_report.json
+data/reports/

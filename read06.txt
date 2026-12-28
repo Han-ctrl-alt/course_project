@@ -1,0 +1,18 @@
+﻿年报问答项目 / 结构化切块
+
+沿用第一部分的 arqa_work。保留前面各包解压出的文件和运行结果。不要单独在空文件夹运行。
+把 06.zip 复制到与 hello.py 同级的位置，不要在压缩包内双击代码。
+用 VS Code 打开 arqa_work，新建 PowerShell 终端。先运行 Get-Location 核对位置。
+下面每次输入一行。解压只执行一次。若之前已解压，先执行 $py 赋值，再运行最后一行。
+
+$py = ".\.venv\Scripts\python.exe"
+Expand-Archive .\06.zip -DestinationPath .
+& $py step06.py
+
+双击 view06.html，在页面选择 data/chunks/chunks.jsonl。也可用 VS Code 阅读 data/chunks/samples.md。
+若使用其他解压工具，请直接解压到 arqa_work，不能再套一层 06 文件夹。
+本包新增的文件如下。__init__.py 是包标记，空白属于正常现象。
+src/ingest/chunker.py
+step06.py
+view06.html
+record06.md
